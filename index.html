@@ -1,13 +1,72 @@
-<!DOCTYPE html>
-<html lang="cs">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lukáš Hofman</title>
-</head>
-<body>
+<!-- Vánoční doplněk: lišta + sněžení -->
+<style>
+  :root {
+    --vanoce-cervena: #a61428;
+    --vanoce-zelena: #165b33;
+    --vanoce-zlata: #d4af37;
+  }
 
-    <h1>👻 Lukáš Hofman 👻</h1>
+  .vanocni-lista {
+    background: linear-gradient(90deg, var(--vanoce-cervena), var(--vanoce-zelena), var(--vanoce-cervena));
+    color: #ffffff;
+    text-align: center;
+    padding: 10px 16px;
+    font-weight: 600;
+    font-family: system-ui, sans-serif;
+    border-bottom: 2px solid var(--vanoce-zlata);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  }
 
-</body>
-</html>
+  .snih-obal {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 9999;
+  }
+
+  .vlocka {
+    position: absolute;
+    top: -10vh;
+    color: #ffffff;
+    text-shadow: 0 0 6px rgba(180, 210, 255, 0.9);
+    user-select: none;
+    animation: padat linear infinite;
+  }
+
+  @keyframes padat {
+    0% {
+      transform: translateY(0) translateX(0);
+    }
+    100% {
+      transform: translateY(115vh) translateX(24px);
+    }
+  }
+</style>
+
+<div class="snih-obal" id="snihObal" aria-hidden="true"></div>
+
+<script>
+  // Přidá vánoční lištu nahoru na stránku
+  const lista = document.createElement("div");
+  lista.className = "vanocni-lista";
+  lista.textContent = "🎄 Veselé Vánoce a šťastný nový rok! ✨";
+  document.body.prepend(lista);
+
+  // Vygeneruje jemné sněžení
+  const obal = document.getElementById("snihObal");
+  for (let i = 0; i < 28; i++) {
+    const vlocka = document.createElement("span");
+    vlocka.className = "vlocka";
+    vlocka.textContent = "❄";
+    vlocka.style.left = Math.random() * 100 + "vw";
+    vlocka.style.fontSize = (10 + Math.random() * 16) + "px";
+    vlocka.style.opacity = (0.35 + Math.random() * 0.6).toFixed(2);
+    vlocka.style.animationDuration = (6 + Math.random() * 10) + "s";
+    vlocka.style.animationDelay = (-Math.random() * 12) + "s";
+    obal.appendChild(vlocka);
+  }
+</script>
