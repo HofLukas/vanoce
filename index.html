@@ -1,72 +1,400 @@
-<!-- Vánoční doplněk: lišta + sněžení -->
-<style>
-  :root {
-    --vanoce-cervena: #a61428;
-    --vanoce-zelena: #165b33;
-    --vanoce-zlata: #d4af37;
-  }
-
-  .vanocni-lista {
-    background: linear-gradient(90deg, var(--vanoce-cervena), var(--vanoce-zelena), var(--vanoce-cervena));
-    color: #ffffff;
-    text-align: center;
-    padding: 10px 16px;
-    font-weight: 600;
-    font-family: system-ui, sans-serif;
-    border-bottom: 2px solid var(--vanoce-zlata);
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
-  }
-
-  .snih-obal {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    overflow: hidden;
-    z-index: 9999;
-  }
-
-  .vlocka {
-    position: absolute;
-    top: -10vh;
-    color: #ffffff;
-    text-shadow: 0 0 6px rgba(180, 210, 255, 0.9);
-    user-select: none;
-    animation: padat linear infinite;
-  }
-
-  @keyframes padat {
-    0% {
-      transform: translateY(0) translateX(0);
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Veselé Vánoce | server1.hofman.monster</title>
+  <style>
+    :root {
+      --bg-dark: #071912;
+      --bg-mid: #103223;
+      --card-bg: rgba(13, 38, 27, 0.88);
+      --vanoce-cervena: #a61428;
+      --vanoce-zelena: #165b33;
+      --vanoce-zlata: #e2be58;
+      --text-main: #f6f3ea;
+      --text-muted: #c9d6cd;
     }
-    100% {
-      transform: translateY(115vh) translateX(24px);
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
-  }
-</style>
 
-<div class="snih-obal" id="snihObal" aria-hidden="true"></div>
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--text-main);
+      background:
+        radial-gradient(circle at 50% 0%, #1d573d 0%, var(--bg-mid) 35%, var(--bg-dark) 100%);
+      overflow-x: hidden;
+    }
 
-<script>
-  // Přidá vánoční lištu nahoru na stránku
-  const lista = document.createElement("div");
-  lista.className = "vanocni-lista";
-  lista.textContent = "🎄 Veselé Vánoce a šťastný nový rok! ✨";
-  document.body.prepend(lista);
+    /* Horní vánoční lišta */
+    .vanocni-lista {
+      background: linear-gradient(90deg, var(--vanoce-cervena), var(--vanoce-zelena), var(--vanoce-cervena));
+      color: #ffffff;
+      text-align: center;
+      padding: 10px 16px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border-bottom: 2px solid var(--vanoce-zlata);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.35);
+    }
 
-  // Vygeneruje jemné sněžení
-  const obal = document.getElementById("snihObal");
-  for (let i = 0; i < 28; i++) {
-    const vlocka = document.createElement("span");
-    vlocka.className = "vlocka";
-    vlocka.textContent = "❄";
-    vlocka.style.left = Math.random() * 100 + "vw";
-    vlocka.style.fontSize = (10 + Math.random() * 16) + "px";
-    vlocka.style.opacity = (0.35 + Math.random() * 0.6).toFixed(2);
-    vlocka.style.animationDuration = (6 + Math.random() * 10) + "s";
-    vlocka.style.animationDelay = (-Math.random() * 12) + "s";
-    obal.appendChild(vlocka);
-  }
-</script>
+    /* Světelný řetěz */
+    .svetylka {
+      display: flex;
+      justify-content: space-around;
+      padding: 0 8px;
+      height: 28px;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .zarovka {
+      width: 12px;
+      height: 16px;
+      margin-top: -2px;
+      border-radius: 50% 50% 45% 45%;
+      background: var(--vanoce-zlata);
+      box-shadow: 0 0 12px 3px rgba(226, 190, 88, 0.75);
+      animation: blikani 2.4s ease-in-out infinite;
+    }
+
+    .zarovka:nth-child(3n + 1) {
+      background: #e63946;
+      box-shadow: 0 0 12px 3px rgba(230, 57, 70, 0.8);
+      animation-delay: 0.4s;
+    }
+
+    .zarovka:nth-child(3n + 2) {
+      background: #52b788;
+      box-shadow: 0 0 12px 3px rgba(82, 183, 136, 0.8);
+      animation-delay: 0.9s;
+    }
+
+    @keyframes blikani {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.92); }
+    }
+
+    /* Padající sníh */
+    .snih-obal {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 999;
+      transition: opacity 0.3s ease;
+    }
+
+    .snih-obal.skryto {
+      opacity: 0;
+    }
+
+    .vlocka {
+      position: absolute;
+      top: -10vh;
+      color: #ffffff;
+      text-shadow: 0 0 6px rgba(180, 215, 255, 0.9);
+      user-select: none;
+      animation: padat linear infinite;
+    }
+
+    @keyframes padat {
+      0% { transform: translateY(0) translateX(0); }
+      100% { transform: translateY(115vh) translateX(28px); }
+    }
+
+    /* Hlavní karta */
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 16px 48px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .karta {
+      width: 100%;
+      max-width: 680px;
+      background: var(--card-bg);
+      border: 1px solid rgba(226, 190, 88, 0.38);
+      border-radius: 20px;
+      padding: 40px 28px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(8px);
+    }
+
+    .domena-stitek {
+      display: inline-block;
+      margin-bottom: 16px;
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      letter-spacing: 0.04em;
+      background: rgba(166, 20, 40, 0.32);
+      border: 1px solid rgba(226, 190, 88, 0.45);
+      color: #ffe9a8;
+    }
+
+    .ikonka {
+      font-size: 3rem;
+      line-height: 1;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.9rem, 5vw, 2.75rem);
+      color: var(--vanoce-zlata);
+      margin-bottom: 10px;
+      letter-spacing: 0.02em;
+    }
+
+    .podnadpis {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 28px;
+    }
+
+    /* Odpočet */
+    .odpocet-titulek {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .odpocet {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(60px, 1fr));
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .jednotka {
+      background: rgba(7, 25, 18, 0.72);
+      border: 1px solid rgba(226, 190, 88, 0.25);
+      border-radius: 12px;
+      padding: 14px 6px;
+    }
+
+    .cislo {
+      display: block;
+      font-size: clamp(1.4rem, 4vw, 2rem);
+      font-weight: 700;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .popisek {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+      display: block;
+    }
+
+    .svatek-zprava {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #ffe9a8;
+      padding: 18px;
+      background: rgba(166, 20, 40, 0.25);
+      border: 1px solid rgba(226, 190, 88, 0.35);
+      border-radius: 12px;
+      margin-bottom: 28px;
+    }
+
+    /* Prostor pro vlastní obsah */
+    .vlastni-obsah {
+      border-top: 1px solid rgba(226, 190, 88, 0.22);
+      padding-top: 22px;
+      margin-bottom: 24px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      font-size: 0.98rem;
+    }
+
+    .tlacitko {
+      background: linear-gradient(135deg, var(--vanoce-cervena), #7f0f1e);
+      color: #ffffff;
+      border: 1px solid rgba(226, 190, 88, 0.5);
+      border-radius: 999px;
+      padding: 10px 22px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .tlacitko:hover {
+      filter: brightness(1.12);
+      transform: translateY(-1px);
+    }
+
+    .tlacitko:focus-visible {
+      outline: 2px solid var(--vanoce-zlata);
+      outline-offset: 3px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 16px;
+      font-size: 0.85rem;
+      color: rgba(201, 214, 205, 0.72);
+      position: relative;
+      z-index: 10;
+    }
+
+    @media (max-width: 480px) {
+      .karta {
+        padding: 30px 18px;
+      }
+      .odpocet {
+        gap: 6px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .vlocka, .zarovka {
+        animation: none;
+      }
+      .snih-obal, #prepniSnih {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="vanocni-lista">
+    🎄 Veselé Vánoce a šťastný nový rok! ✨
+  </div>
+
+  <div class="svetylka" id="svetylka" aria-hidden="true"></div>
+  <div class="snih-obal" id="snihObal" aria-hidden="true"></div>
+
+  <main>
+    <section class="karta">
+      <div class="domena-stitek">server1.hofman.monster</div>
+      <div class="ikonka" aria-hidden="true">🎄</div>
+      <h1>Krásné a klidné Vánoce</h1>
+      <p class="podnadpis">
+        Přejeme pohodové svátky plné klidu, dobrého jídla a úspěšný vstup do nového roku.
+      </p>
+
+      <div id="odpocetBox">
+        <p class="odpocet-titulek" id="odpocetTitulek">Do Štědrého dne zbývá</p>
+        <div class="odpocet">
+          <div class="jednotka"><span class="cislo" id="dny">0</span><span class="popisek" id="dnyText">dní</span></div>
+          <div class="jednotka"><span class="cislo" id="hodiny">00</span><span class="popisek" id="hodinyText">hodin</span></div>
+          <div class="jednotka"><span class="cislo" id="minuty">00</span><span class="popisek" id="minutyText">minut</span></div>
+          <div class="jednotka"><span class="cislo" id="sekundy">00</span><span class="popisek" id="sekundyText">sekund</span></div>
+        </div>
+      </div>
+
+      <div class="svatek-zprava" id="svatekZprava" hidden>
+        🎁 Dnes jsou Vánoce! Užij si krásné svátky.
+      </div>
+
+      <!-- SEM PŘÍPADNĚ DOPLŇ SVŮJ PŮVODNÍ OBSAH / ODKAZY -->
+      <div class="vlastni-obsah">
+        <p>Vítej na sváteční verzi našeho webu.</p>
+      </div>
+
+      <button type="button" class="tlacitko" id="prepniSnih" aria-pressed="true">
+        Vypnout sněžení
+      </button>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="rok"></span> server1.hofman.monster
+  </footer>
+
+  <script>
+    // Aktuální rok v patičce
+    document.getElementById("rok").textContent = new Date().getFullYear();
+
+    // Vygenerování světelného řetězu
+    const svetylka = document.getElementById("svetylka");
+    const pocetZarovek = Math.max(12, Math.floor(window.innerWidth / 55));
+    for (let i = 0; i < pocetZarovek; i++) {
+      const z = document.createElement("span");
+      z.className = "zarovka";
+      svetylka.appendChild(z);
+    }
+
+    // Vygenerování padajícího sněhu
+    const snihObal = document.getElementById("snihObal");
+    for (let i = 0; i < 32; i++) {
+      const vlocka = document.createElement("span");
+      vlocka.className = "vlocka";
+      vlocka.textContent = "❄";
+      vlocka.style.left = Math.random() * 100 + "vw";
+      vlocka.style.fontSize = (10 + Math.random() * 16) + "px";
+      vlocka.style.opacity = (0.35 + Math.random() * 0.6).toFixed(2);
+      vlocka.style.animationDuration = (6 + Math.random() * 10) + "s";
+      vlocka.style.animationDelay = (-Math.random() * 12) + "s";
+      snihObal.appendChild(vlocka);
+    }
+
+    // Přepínač sněžení
+    const prepniBtn = document.getElementById("prepniSnih");
+    let snihBezi = true;
+    prepniBtn.addEventListener("click", () => {
+      snihBezi = !snihBezi;
+      snihObal.classList.toggle("skryto", !snihBezi);
+      prepniBtn.setAttribute("aria-pressed", String(snihBezi));
+      prepniBtn.textContent = snihBezi ? "Vypnout sněžení" : "Zapnout sněžení";
+    });
+
+    // České skloňování pro odpočet
+    function sklonuj(n, jeden, dvaAzCtyri, petAVice) {
+      if (n === 1) return jeden;
+      if (n >= 2 && n <= 4) return dvaAzCtyri;
+      return petAVice;
+    }
+
+    // Živý odpočet do Štědrého dne / Nového roku
+    function aktualizujOdpocet() {
+      const ted = new Date();
+      const rok = ted.getFullYear();
+      const mesic = ted.getMonth();
+      const den = ted.getDate();
+      const odpocetBox = document.getElementById("odpocetBox");
+      const svatekZprava = document.getElementById("svatekZprava");
+      const titulek = document.getElementById("odpocetTitulek");
+
+      if (mesic === 11 && den >= 24 && den <= 26) {
+        odpocetBox.hidden = true;
+        svatekZprava.hidden = false;
+        return;
+      }
+
+      odpocetBox.hidden = false;
+      svatekZprava.hidden = true;
+
+      let cil;
+      if (mesic === 11 && den >= 27) {
+        cil = new Date(rok + 1, 0, 1, 0, 0, 0);
+        titulek.textContent = "Do Nového roku zbývá";
+      } else {
+        cil = new Date(rok, 11, 24, 0, 0, 0);
+        titulek.textContent = "Do Štědrého dne zbývá";
+      }
+
+      const rozdil = Math.max(0, cil - ted);
+      const dny = Math.floor(rozdil / 86400000);
